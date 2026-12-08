@@ -184,16 +184,22 @@ Printed by \ThePrinter \\Gothenburg, Sweden, \TheMonth~\TheYear
 \setcounter{page}{1}
 
 
+% The abstract page puts the keywords in the footer, next to the page number, and
+% starts higher up on the page, so that around 350 words fit on one page.
+% Keywords list, notice first one begins with capital and the list ends with full stop.
+% The keywords are kept narrower than the footer so they do not run into the page number.
+\newpairofpagestyles[scrheadings]{abstractpage}{%
+    \ifoot*{\parbox[t]{0.93\textwidth}{\normalfont\footnotesize\textbf{Keywords:} \textit{\TheKeywords}}}%
+}
+\thispagestyle{plain.abstractpage}
+\vspace*{-56pt}
+
 % Print the header
 \textbf{\TheAbstractPageTitle}\\
 \ifdefined \TheAbstractPageSubitle \if \TheAbstractPageSubitle\empty\else
     {\footnotesize\textit{\TheAbstractPageSubitle}}\\
 \fi\fi
-{\textsc{\TheAbstractPageAuthor}}\\
-Department of \TheDepartment \\
-Chalmers University of Technology
-
-\vfill % set the vertical alignment of the abstract to middle
+{\textsc{\TheAbstractPageAuthor}}, Department of \TheDepartment, Chalmers University of Technology
 
 % The abstract must:
 
@@ -212,12 +218,6 @@ Chalmers University of Technology
 \section*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 \input{YourThesis/Abstract.tex}
-
-\bigskip % This needs to go in its own paragraph -- don't remove blank line above
-% Keywords list, notice first one begins with capital and the list ends with full stop
-\textbf{Keywords:} \TheKeywords
-
-\vfill % set the vertical alignment of the abstract to middle
 
 %==============================================================
 % Dedication page
