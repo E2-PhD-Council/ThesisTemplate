@@ -49,9 +49,10 @@
 \geometry{hmarginratio=3:2}
 \RequirePackage{TemplateFiles/AddMyPapers}
 
-% Load all reference files in ``\ReferenceFiles''
-\newcommand\addbibresources[1]{\add@bibresources #1,\relax\noexpand\@eolst}
-\def\add@bibresources #1,#2\@eolst{\addbibresource{#1}\ifx\relax#2\relax\else\add@bibresources #2\@eolst\fi}
+% Load all reference files in ``\ReferenceFiles'', a comma-separated list.
+% \forcsvlist (etoolbox) trims the spaces around each file name and skips
+% empty items, so ``a.bib, b.bib,'' works as well as ``a.bib,b.bib''.
+\newcommand\addbibresources[1]{\forcsvlist{\addbibresource}{#1}}
 
 % The following needs the settings in YourThesis/Config.tex, and hyperref
 % should be loaded after all other packages, so it runs at the end of the preamble.
