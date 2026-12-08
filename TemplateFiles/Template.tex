@@ -187,9 +187,10 @@ Printed by \ThePrinter \\Gothenburg, Sweden, \TheMonth~\TheYear
 % The abstract page puts the keywords in the footer, next to the page number, and
 % starts higher up on the page, so that around 350 words fit on one page.
 % Keywords list, notice first one begins with capital and the list ends with full stop.
-% The keywords are kept narrower than the footer so they do not run into the page number.
+% The keywords are kept narrower than the footer so they do not run into the page number,
+% and \smash keeps the two-line box from triggering a "\footheight to low" warning.
 \newpairofpagestyles[scrheadings]{abstractpage}{%
-    \ifoot*{\parbox[t]{0.93\textwidth}{\normalfont\footnotesize\textbf{Keywords:} \textit{\TheKeywords}}}%
+    \ifoot*{\smash{\parbox[t]{0.93\textwidth}{\normalfont\footnotesize\textbf{Keywords:} \textit{\TheKeywords}}}}%
 }
 \thispagestyle{plain.abstractpage}
 \vspace*{-56pt} % Move the abstract page content up into the top margin to make room for a ~350-word abstract (only this page)
