@@ -42,7 +42,6 @@
 %==============================================================
 \usepackage[ % this must be after author info!
     pdfcreator={LaTeX},	
-    pdfkeywords={}, 
     pdfpagemode=UseOutlines, 
     pdfdisplaydoctitle=true, 
     pdflang=en, 
@@ -62,9 +61,10 @@
 	\def~{ }%
 }
 \hypersetup{
-	pdftitle={Thesis for \TheThesisType}, 
+	pdftitle={\TheTitle}, 
 	pdfauthor={\TheAuthor}, 
-	pdfsubject={\TheTitle}
+	pdfsubject={Thesis for the degree of \TheThesisTypeLong},
+	pdfkeywords={\TheKeywords}
 }
 
 % Load all reference files in ``TheReferenceFiles''
@@ -239,7 +239,7 @@ Department of \TheDepartment, Chalmers University of Technology
 \cleardoublepage % start on an odd page number
 \setlength{\parindent}{0pt}  % Set the indentation of paragraphs to zero for the list of publications
 \section*{List of Publications}
-\addcontentsline{toc}{chapter}{List of Papers}
+\addcontentsline{toc}{chapter}{List of Publications}
 \includelistofpapers
 \setlength{\parindent}{1em}
 
@@ -250,11 +250,11 @@ Department of \TheDepartment, Chalmers University of Technology
 \tableofcontents
 
 %==============================================================
-% Acknowledgments
+% Acknowledgements
 %==============================================================
 % Acknowledgement of funding is mandatory. Other acknowledgements are optional.
 \cleardoublepage % start on an odd page number
-\section*{Acknowledgments}
+\section*{Acknowledgements}
 \addcontentsline{toc}{chapter}{Acknowledgements}
 \input{YourThesis/Acknowledgement.tex}
 
