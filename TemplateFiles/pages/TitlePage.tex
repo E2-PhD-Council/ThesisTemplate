@@ -1,0 +1,46 @@
+%==============================================================
+% Title page
+% Defines \maketitlepage, which is used in Thesis.tex.
+% Loaded by TemplateFiles/chalmersthesis.cls.
+%==============================================================
+\newcommand{\maketitlepage}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0em} % Set the indentation of paragraphs to zero for the first pages
+
+    \begin{minipage}[t][3cm][t]{\textwidth}
+        \begin{center}
+        \textsc{thesis for the degree of \MakeLowercase\TheThesisTypeLong}
+        \vspace{0.5cm}
+        \hrule
+        \end{center}
+    \end{minipage}
+
+    \begin{minipage}[t][5cm][t]{\textwidth}
+        \begin{center}
+        {\LARGE {\TheTitlePageTitle}\par}
+        \ThesisIfNotEmpty{\TheTitlePageSubtitle}{
+            \vspace{1 cm}
+            {\normalsize\textit{\TheTitlePageSubtitle}\par}
+        }
+        \end{center}
+    \end{minipage}
+
+    \begin{minipage}[t][4cm][t]{\textwidth}
+        \begin{center}
+        {\large\textsc{\TheTitlePageAuthor}\par}
+        \end{center}
+    \end{minipage}
+
+    \begin{minipage}[t][4cm][b]{\textwidth}
+        \begin{center}
+        \vfill
+        \vspace{5.5 cm}
+        Department of \TheDepartment \\
+        \textsc{Chalmers University of Technology} \\
+        Gothenburg, Sweden, \TheYear
+        \end{center}
+    \end{minipage}
+    \newpage
+}
+
+\endinput

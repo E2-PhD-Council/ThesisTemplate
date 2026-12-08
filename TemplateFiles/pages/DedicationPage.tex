@@ -1,0 +1,17 @@
+%==============================================================
+% Dedication page
+% Defines \makededication, which is used in Thesis.tex.
+% Loaded by TemplateFiles/chalmersthesis.cls.
+%==============================================================
+\newcommand{\makededication}{
+    \ThesisIfNotEmpty{\TheDedication}{
+        \newpage\thispagestyle{empty}\mbox{}\newpage
+        \thispagestyle{empty}
+        \centerline{ }
+        \vspace{1cm}
+        \centerline{{\small \emph{\TheDedication}}}
+        \newpage\thispagestyle{empty}\mbox{}\newpage
+    }
+}
+
+\endinput

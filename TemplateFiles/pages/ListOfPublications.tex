@@ -1,0 +1,14 @@
+%==============================================================
+% List of publications
+% Defines \makelistofpublications, which is used in Thesis.tex.
+% Loaded by TemplateFiles/chalmersthesis.cls.
+%==============================================================
+\newcommand{\makelistofpublications}{
+    \cleardoublepage % start on an odd page number
+    \setlength{\parindent}{0pt}  % Set the indentation of paragraphs to zero for the list of publications
+    \frontmatterheading{List of Publications}
+    \includelistofpapers
+    \setlength{\parindent}{1em}
+}
+
+\endinput

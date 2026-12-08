@@ -1,0 +1,50 @@
+%==============================================================
+% Abstract page
+% Defines \makeabstract, which is used in Thesis.tex.
+% Loaded by TemplateFiles/chalmersthesis.cls.
+%==============================================================
+% The abstract must:
+% - Be written in English.
+% - Contain the name of the thesis, possible subtitle, name of the author, department and 'Chalmers University of Technology'.
+% - If the dissertation is written in Swedish this should also be stated.
+% - Be concise and restrict the length to around 250 words and no more than 350 words.
+% Provide a brief, easily understood overview of the essential content of the thesis (problems, methods, results).
+% - Write in accordance with the international norms for the subject area in question.
+% - Conclude with a maximum of ten key words of significance for computerised information systems.
+% - It must be possible for the abstract to fit on one page. The back (= fourth page) is empty or can have a translation into Swedish of the abstract. The English abstract must be printed both in the thesis and on the back of the loose defence sheet
+% - The abstract must be complete already in the version sent for pre-inspection
+%
+% The abstract page puts the keywords in the footer, next to the page number, and
+% starts higher up on the page, so that around 350 words fit on one page.
+% Keywords list, notice first one begins with capital and the list ends with full stop.
+% The keywords are kept narrower than the footer so they do not run into the page number,
+% and \smash keeps the two-line box from triggering a "\footheight to low" warning.
+\newpairofpagestyles[scrheadings]{abstractpage}{%
+    \ifoot*{\smash{\parbox[t]{0.93\textwidth}{\normalfont\footnotesize\textbf{Keywords:} \textit{\TheKeywords}}}}%
+}
+\newcommand{\makeabstract}[1]{
+    % Now we start numbering the pages, so tell hyperref that pages
+    % might be referred to.
+    \hypersetup{pageanchor=true}
+    \pagenumbering{roman}
+    \setcounter{page}{1}
+
+    \thispagestyle{plain.abstractpage}
+    \vspace*{-56pt} % Move the abstract page content up into the top margin to make room for a ~350-word abstract (only this page)
+    \setlength{\parindent}{0em}
+
+    % Print the header
+    \textbf{\TheAbstractPageTitle}\\
+    \ThesisIfNotEmpty{\TheAbstractPageSubitle}{%
+        {\footnotesize\textit{\TheAbstractPageSubitle}}\\
+    }
+    {\textsc{\TheAbstractPageAuthor}}\\
+    Department of \TheDepartment, Chalmers University of Technology
+
+    % Print the abstract
+    \setlength{\parindent}{1em} % Reset parindent to original value for the abstract
+    \frontmatterheading{Abstract}
+    \input{#1}
+}
+
+\endinput

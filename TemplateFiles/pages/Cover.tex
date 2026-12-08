@@ -1,0 +1,14 @@
+%==============================================================
+% Cover page
+% Defines \makecover, which is used in Thesis.tex.
+% Loaded by TemplateFiles/chalmersthesis.cls.
+%==============================================================
+\newcommand{\makecover}{
+    \eject\pdfpagewidth=34.4cm\newgeometry{margin=0pt}
+    \input{TemplateFiles/cover/Chalmers_Cover}
+    \eject
+    \pdfpagewidth=16.9cm
+    \restoregeometry
+}
+
+\endinput

@@ -1,0 +1,23 @@
+%==============================================================
+% Part II : The papers
+% Defines \makepapers, which is used in Thesis.tex.
+% Loaded by TemplateFiles/chalmersthesis.cls.
+%==============================================================
+\newcommand{\makepapers}{
+    \setcounter{secnumdepth}{2}
+
+    \initpapers
+    \renewcommand\bibname{References}
+
+    % Set the KOMA-script page headers to display Paper A on even
+    % (left) pages and section title on odd (right) pages.
+    \automark{chapter}
+    \renewcommand\sectionmark[1]{\markright{\MakeMarkcase {\thesection\hskip .5em\relax##1}}}
+    \rohead{\rightmark}
+    \lehead{Paper \Alph{paper}}
+    \rofoot{\pagemark}
+    \lefoot{\pagemark}
+    \includepapers
+}
+
+\endinput

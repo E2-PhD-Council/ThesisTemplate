@@ -61,7 +61,7 @@ Now, the template is ready to be filled with your content.
 
 - `Thesis.tex` is the main file. It lists the parts of the thesis in order: cover, title page, abstract, list of publications, Part I and the papers. You can reorder or remove parts here, for example the acronyms.
 - `YourThesis/` holds your content and settings. When creating a new thesis, start with `YourThesis/Config.tex` to set up all the general information.
-- `TemplateFiles/` holds the template itself and should not need to be changed. The document class `TemplateFiles/chalmersthesis.cls` sets the layout and provides the commands that build the standard pages, such as `\maketitlepage` and `\makeabstract`. They are listed at the top of the class file.
+- `TemplateFiles/` holds the template itself and should not need to be changed. The document class `TemplateFiles/chalmersthesis.cls` sets the layout and provides the commands that build the standard pages, such as `\maketitlepage` and `\makeabstract`. Each of these commands is defined in its own file in `TemplateFiles/pages/`, and they are listed at the top of the class file.
 
 ### Mock-up cover
 

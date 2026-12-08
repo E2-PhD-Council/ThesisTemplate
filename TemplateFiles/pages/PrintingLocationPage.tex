@@ -1,0 +1,47 @@
+%==============================================================
+% Printing location page
+% Defines \makeprintinglocationpage, which is used in Thesis.tex.
+% Loaded by TemplateFiles/chalmersthesis.cls.
+%==============================================================
+% If the thesis is also part of another series of reports this must be stated on the printing location page. State the organisation responsible for publication (e.g. the name of the university and the university department), the name of the report series, the ISSN and the number of the report.
+% It could sometimes also be appropriate on the printing location page to include details of, for example;
+% - special funding sources, bodies that have been involved in co-operation and so on.
+% - Captions for any pictures on the cover page.
+% - The names of any photographers or illustrators.
+\newcommand{\makeprintinglocationpage}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0em}
+
+    \textbf{\ThePrintingLocationPageTitle}\\
+    \ThesisIfNotEmpty{\ThePrintingLocationPageSubitle}{%
+        {\footnotesize\textit{\ThePrintingLocationPageSubitle}}\\
+    }\\
+    {\textsc{\ThePrintingLocationPageAuthor}}\\
+    ISBN \TheISBN\\
+    ~\\~\\
+    Acknowledgements, dedications, and similar personal statements in this thesis, reflect the author's own views.
+    ~\\~\\
+    \copyright~\textsc{\ThePrintingLocationPageAuthor}~\ThePrintingYear\,\,except where otherwise stated.\\ %All rights reserved.\\
+    ~\\~\\
+    \ifthenelse{\boolean{LicentiateContentIncluded}}{Selected material from the author's licentiate thesis: \TheLicentiateThesisRef, is republished in this Ph.D. thesis.}{}
+    ~\\~\\
+    Doktorsavhandlingar vid Chalmers tekniska högskola\\
+    Ny serie nr \TheReportSeries\\
+    ISSN \TheISSN\\
+    \TheDOI\\
+    ~\\~\\
+    Department of \TheDepartment \\
+    Chalmers University of Technology \\
+    SE-412 96 Gothenburg, Sweden \\
+    Phone: +46 (0)31 772 1000 \\
+
+    \vfill
+    \ThesisIfNotEmpty{\TheCoverImage}{\ThesisIfNotEmpty{\TheCoverImageCaption}{%
+        Cover:\\\TheCoverImageCaption\\~\\
+    }}
+    Printed by \ThePrinter \\Gothenburg, Sweden, \TheMonth~\TheYear
+
+    \newpage
+}
+
+\endinput
