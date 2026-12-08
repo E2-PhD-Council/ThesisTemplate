@@ -101,10 +101,10 @@
     \begin{minipage}[t][2.5cm][t]{\textwidth}
         \begin{center}
         {\LARGE {\TheTitlePageTitle}\par}
-        \ifdefined \TheTitlePageSubtitle \if \TheTitlePageSubtitle\empty\else
+        \ThesisIfNotEmpty{\TheTitlePageSubtitle}{
             \vspace{0.5cm}
             {\normalsize\textit{\TheTitlePageSubtitle}\par}
-        \fi\fi
+        }
         \end{center}
     \end{minipage}
     

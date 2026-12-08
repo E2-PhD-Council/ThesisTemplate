@@ -40,9 +40,9 @@
         };
         
         \node (image) at (19.15,-3.7){
-            \ifdefined\TheCoverImage\if\TheCoverImage\empty\else
+            \ThesisIfNotEmpty{\TheCoverImage}{%
                 \includegraphics[width=14cm,height=8cm]{\TheCoverImage}
-            \fi\fi
+            }
         };
         
         % Title
@@ -53,11 +53,11 @@
         };
         % Subtitle
         \node (subtitle) at ($ (title.south west) + (0,-.2) $){
-            \ifdefined\TheCoverPageSubtitle\if\TheCoverPageSubtitle\empty\else
+            \ThesisIfNotEmpty{\TheCoverPageSubtitle}{%
                 \begin{covertext}{11.5}{11.5}
                     \textit{\TheCoverPageSubtitle}
                 \end{covertext}
-            \fi\fi
+            }
         };
             
         % Name
@@ -101,11 +101,11 @@
     \begin{minipage}[t]{14cm}
         %\color[rgb]{0.22,0.22,0.22}
         \fontfamily{phv}\fontsize{9pt}{13}\selectfont
-        \ifdefined\TheCoverPortrait\if\TheCoverPortrait\empty\else
+        \ThesisIfNotEmpty{\TheCoverPortrait}{%
             \begin{wrapfigure}{l}{5cm}
                 \includegraphics[width=4.7cm]{\TheCoverPortrait}
             \end{wrapfigure}
-        \fi\fi
+        }
         \raggedright
         \input{YourThesis/PopularScienceSummary}
     \end{minipage}

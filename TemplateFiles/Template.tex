@@ -106,10 +106,10 @@
 \begin{minipage}[t][5cm][t]{\textwidth}
     \begin{center}
     {\LARGE {\TheTitlePageTitle}\par}
-    \ifdefined \TheTitlePageSubtitle \if \TheTitlePageSubtitle\empty\else
+    \ThesisIfNotEmpty{\TheTitlePageSubtitle}{
         \vspace{1 cm}
         {\normalsize\textit{\TheTitlePageSubtitle}\par}
-    \fi\fi
+    }
     \end{center}
 \end{minipage}
 
@@ -136,9 +136,9 @@
 \thispagestyle{empty}
 
 \textbf{\ThePrintingLocationPageTitle}\\
-\ifdefined \ThePrintingLocationPageSubitle \if \ThePrintingLocationPageSubitle\empty\else
+\ThesisIfNotEmpty{\ThePrintingLocationPageSubitle}{%
     {\footnotesize\textit{\ThePrintingLocationPageSubitle}}\\
-\fi\fi\\
+}\\
 {\textsc{\ThePrintingLocationPageAuthor}}\\
 ISBN \TheISBN\\
 ~\\~\\
@@ -167,9 +167,9 @@ Phone: +46 (0)31 772 1000 \\
 % - The names of any photographers or illustrators.
 
 \vfill
-\ifdefined \TheCoverImageCaption\ifdefined\TheCoverImage\if\TheCoverImage\empty\else\if\TheCoverImageCaption\empty\else
+\ThesisIfNotEmpty{\TheCoverImage}{\ThesisIfNotEmpty{\TheCoverImageCaption}{%
     Cover:\\\TheCoverImageCaption\\~\\
-\fi\fi\fi\fi
+}}
 Printed by \ThePrinter \\Gothenburg, Sweden, \TheMonth~\TheYear
 
 \newpage
@@ -197,9 +197,9 @@ Printed by \ThePrinter \\Gothenburg, Sweden, \TheMonth~\TheYear
 
 % Print the header
 \textbf{\TheAbstractPageTitle}\\
-\ifdefined \TheAbstractPageSubitle \if \TheAbstractPageSubitle\empty\else
+\ThesisIfNotEmpty{\TheAbstractPageSubitle}{%
     {\footnotesize\textit{\TheAbstractPageSubitle}}\\
-\fi\fi
+}
 {\textsc{\TheAbstractPageAuthor}}\\
 Department of \TheDepartment, Chalmers University of Technology
 
@@ -224,14 +224,14 @@ Department of \TheDepartment, Chalmers University of Technology
 %==============================================================
 % Dedication page
 %==============================================================
-\ifdefined\TheDedication\if\TheDedication\empty\else
+\ThesisIfNotEmpty{\TheDedication}{
     \newpage\thispagestyle{empty}\mbox{}\newpage
     \thispagestyle{empty}
     \centerline{ }
     \vspace{1cm}
     \centerline{{\small \emph{\TheDedication}}}
     \newpage\thispagestyle{empty}\mbox{}\newpage
-\fi\fi
+}
 
 %==============================================================
 % Publication list

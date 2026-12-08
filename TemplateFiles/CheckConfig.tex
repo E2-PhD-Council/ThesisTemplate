@@ -1,4 +1,34 @@
 %==============================================================
+% Helpers for optional settings
+%==============================================================
+% \ThesisIfEmptyTF{\Setting}{<if empty>}{<if not empty>}
+% \ThesisIfNotEmpty{\Setting}{<if not empty>}
+% A setting counts as empty if it is undefined or expands to nothing.
+% It is fully expanded first, so e.g. \TheTitlePageSubtitle, which is
+% defined as \TheSubtitle, is empty when \TheSubtitle is empty.
+\makeatletter
+\newcommand{\ThesisIfEmptyTF}[3]{%
+    \ifdefined#1\protected@edef\Thesis@tempa{#1}\else\let\Thesis@tempa\@empty\fi
+    \ifx\Thesis@tempa\@empty
+        \expandafter\@firstoftwo
+    \else
+        \expandafter\@secondoftwo
+    \fi
+    {#2}{#3}%
+}
+\makeatother
+\newcommand{\ThesisIfNotEmpty}[2]{\ThesisIfEmptyTF{#1}{}{#2}}
+
+% Optional settings that may be removed from Config.tex default to empty
+\providecommand{\TheSubtitle}{}
+\providecommand{\TheCoverPageSubtitle}{}
+\providecommand{\TheCoverImage}{}
+\providecommand{\TheCoverImageCaption}{}
+\providecommand{\TheCoverPortrait}{}
+\providecommand{\TheDedication}{}
+
+
+%==============================================================
 % Check thesis type
 %==============================================================
 \newcommand{\ThesisTypePhD}{phd}\newcommand{\ThesisTypeLic}{lic}
@@ -16,11 +46,13 @@
 %==============================================================
 % Check subtitle consistency
 %==============================================================
-\ifdefined\TheSubtitle \if\TheSubtitle\empty\else \def\TheSubtitleTrue{true} \fi\fi
-\ifdefined\TheSubtitleTrue\else \ifdefined\TheCoverPageSubtitle \if\TheCoverPageSubtitle\empty\else \def\InconsistentSubtitle{true} \fi\fi\fi
-\ifdefined\TheSubtitleTrue\else \ifdefined\TheTitlePageSubtitle \if\TheTitlePageSubtitle\empty\else \def\InconsistentSubtitle{true} \fi\fi\fi
-\ifdefined\TheSubtitleTrue\else \ifdefined\ThePrintLocationPageSubtitle \if\ThePrintLocationPageSubtitle\empty\else \def\InconsistentSubtitle{true} \fi\fi\fi
-\ifdefined\TheSubtitleTrue\else \ifdefined\TheAbstractPageSubtitle \if\TheAbstractPageSubtitle\empty\else \def\InconsistentSubtitle{true} \fi\fi\fi
+% The page-specific subtitles must be empty when \TheSubtitle is empty.
+\ThesisIfEmptyTF{\TheSubtitle}{%
+    \ThesisIfNotEmpty{\TheCoverPageSubtitle}{\def\InconsistentSubtitle{}}%
+    \ThesisIfNotEmpty{\TheTitlePageSubtitle}{\def\InconsistentSubtitle{}}%
+    \ThesisIfNotEmpty{\ThePrintingLocationPageSubitle}{\def\InconsistentSubtitle{}}%
+    \ThesisIfNotEmpty{\TheAbstractPageSubitle}{\def\InconsistentSubtitle{}}%
+}{}
 \ifdefined\InconsistentSubtitle
-    \PackageError {ThesisTemplate} {Definitions of subtitle variables are inconsistent} {The variables ``TheCoverPageSubtitle``, ``TheTitlePageSubtitle``, ``ThePrintLocationPageSubtitle`` and ``TheAbstractPageSubtitle`` can not be non-empty when the variable ``TheSubtitle`` is empty or undefined.}
+    \PackageError {ThesisTemplate} {Definitions of subtitle variables are inconsistent} {The variables ``TheCoverPageSubtitle``, ``TheTitlePageSubtitle``, ``ThePrintingLocationPageSubitle`` and ``TheAbstractPageSubitle`` can not be non-empty when the variable ``TheSubtitle`` is empty or undefined.}
 \fi
