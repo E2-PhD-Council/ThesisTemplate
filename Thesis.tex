@@ -1,7 +1,63 @@
+%==============================================================
 %
-% This is the main/root file of the thesis, which initiate the template files
-% No changes should be made to this file, it is just for easy access.
+%      Main file of the thesis
+%      Maintained at
+%      https://github.com/E2-PhD-Council/ThesisTemplate
 %
-% All files that has to be changed is contained within the folder ``YourThesis''.
-%
-\input{TemplateFiles/Template.tex}
+%==============================================================
+% The document class (TemplateFiles/chalmersthesis.cls) holds the layout
+% and the commands that build the standard pages. This file decides which
+% parts the thesis has and in which order. Your own content and settings
+% are in the folder ``YourThesis''.
+\documentclass{TemplateFiles/chalmersthesis}
+
+\input{YourThesis/Packages.tex}
+\input{YourThesis/Config.tex}
+
+\begin{document}
+
+%==============================================================
+% Cover, title page and printing location page
+%==============================================================
+\makecover
+\maketitlepage
+\makeprintinglocationpage
+
+%==============================================================
+% Front matter (roman page numbers)
+%==============================================================
+\makeabstract{YourThesis/Abstract.tex}
+\makededication % only printed if \TheDedication is set in Config.tex
+\makelistofpublications
+
+\cleardoublepage % start on an odd page number
+\tableofcontents
+
+% Acknowledgement of funding is mandatory. Other acknowledgements are optional.
+\cleardoublepage % start on an odd page number
+\frontmatterheading{Acknowledgements}
+\input{YourThesis/Acknowledgement.tex}
+
+\frontmatterheading{Acronyms}
+\vspace{1cm}
+\input{YourThesis/Acronyms.tex}
+
+%==============================================================
+% Part I : The overview
+%==============================================================
+% The recommendation from Chalmers is approximately 50 pages for Part 1.
+\startmainmatter
+\begin{refsection} % Bibliography Marker DNR
+\part{Overview}
+\input{YourThesis/Content.tex}
+\printbibliography[title=References]
+\end{refsection}
+
+%==============================================================
+% Part II : The papers
+%==============================================================
+% The papers are added with \addpaper in YourThesis/Config.tex
+\part{Papers}
+\makepapers
+
+\end{document}
