@@ -83,5 +83,27 @@
 \renewcommand{\captionlabelfont}{\bfseries}
 \setlength{\parskip}{0pt}	% verhindert zu hohe Abstände zwischen Absätzen
 \setkomafont{pageheadfoot}{\normalfont\itshape} % Kursive Seitentitel
-\setkomafont{chapter}{\textsc} % Kursive Seitentitel
+
+% Chapter headings: ``CHAPTER 1'' on the right, then the title between two thin
+% rules, in sans serif. This is the look of the Sonny style of the fncychap
+% package, made with KOMA-Script's own heading commands instead, because
+% fncychap redefines internal commands that KOMA-Script warns about.
+\setkomafont{chapter}{\normalfont}
+\setkomafont{chapterprefix}{}
+% The spacing places the headings exactly where fncychap placed them.
+\RedeclareSectionCommand[beforeskip={\dimexpr 50pt+\baselineskip\relax}, innerskip=40pt, afterskip=0pt, afterindent=false]{chapter}
+\renewcommand*{\chapterformat}{\Large\sffamily\MakeUppercase{\chapapp}\space\Huge\thechapter}
+\newcommand*{\Thesis@chapterrule}{\leavevmode\leaders\hrule\@height .5pt\hfill\kern\z@}
+\renewcommand{\chapterlineswithprefixformat}[3]{%
+    \raggedleft
+    #2% ``CHAPTER 1'', empty for unnumbered chapters
+    \Large\sffamily
+    \Thesis@chapterrule\par\nobreak
+    \vskip 5pt
+    #3% the title
+    \Thesis@chapterrule\par\nobreak
+    \vskip 40pt
+}
+% The table of contents has more space below its heading (as with fncychap)
+\BeforeStartingTOC[toc]{\vskip 40pt}
 
