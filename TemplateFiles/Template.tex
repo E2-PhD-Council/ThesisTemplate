@@ -67,9 +67,10 @@
 	pdfkeywords={\TheKeywords}
 }
 
-% Load all reference files in ``TheReferenceFiles''
-\newcommand\addbibresources[1]{\add@bibresources #1,\relax\noexpand\@eolst}
-\def\add@bibresources #1,#2\@eolst{\addbibresource{#1}\ifx\relax#2\relax\else\add@bibresources #2\@eolst\fi}
+% Load all reference files in ``\ReferenceFiles'', a comma-separated list.
+% \forcsvlist (etoolbox) trims the spaces around each file name and skips
+% empty items, so ``a.bib, b.bib,'' works as well as ``a.bib,b.bib''.
+\newcommand\addbibresources[1]{\forcsvlist{\addbibresource}{#1}}
 \expandafter\addbibresources\expandafter{\ReferenceFiles} % Files with reference lists.
 
 
