@@ -32,6 +32,7 @@
 \newcommand{\includepaper}[1]{
     \graphicspath{ {YourThesis/papers/#1/} }
 	\begin{refsection}
+	\gdef\thepapererrata{}% No errata unless info.tex sets \papererrata
 	\input{YourThesis/papers/#1/info}
 	\paper[\theshortpapertitle]{\thelongpapertitle}
 	%\paperauthor{\thepaperauthor}
@@ -169,6 +170,7 @@
 \def \paperinfo [#1]#2{ \gdef \theshortpaperinfo{#1} \gdef\thelongpaperinfo{#2} }
 \def \papersummary #1{ \gdef \thepapersummary{#1} }
 \def \papercontributions #1{ \gdef \thepapercontributions{#1} }
+\def \papererrata #1{ \gdef \thepapererrata{#1} }
 
 % Defines the style of the abstract
 \renewenvironment{abstract}{%
@@ -255,12 +257,24 @@
 	\newpage
 	%------------------------------------------------------------------------------------
 	\thispagestyle{empty}
-	\vspace*{60ex}
-	%\copyright ~ 2012 IEEE
+	\ifx\thepapererrata\@empty
+		\vspace*{60ex}
+		%\copyright ~ 2012 IEEE
 
-	\vspace*{15ex}
+		\vspace*{15ex}
 
-	{\small\textit{The layout  has been revised.\\ \vspace{0.2cm}}}
+		{\small\textit{The layout  has been revised.\\ \vspace{0.2cm}}}
+	\else
+		% With errata (\papererrata in info.tex), the note and the corrections
+		% start at the top of the page, in small type so that around ten
+		% corrections fit. They must fit on this page. Lists on this page are
+		% indented less, with the numbers at the margin.
+		{\small
+		\textit{The layout has been revised.}\par
+		\vspace{0.2cm}
+		\setlength{\leftmargini}{1.5em}%
+		\thepapererrata\par}
+	\fi
 	\newpage
 }
 
